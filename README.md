@@ -1,6 +1,13 @@
 # <a href="https://sv22995.github.io/Yog_AI/" target="_blank" title="yogAI">yogAI</a>
 
 ### Hey there! Welcome to yogAI, developed in 2026 by Sohini Verma.
-I created yogAI inspired by various Machine Learning models for visual recognition I experimented. This is my first Machine Learning model and my first attempt at Web Development. I have loved (almost) every second of this project and I have learnt more than I could have imagined. <br>YogAI uses <a href="https://www.tensorflow.org/lite/models/pose_estimation/overview" target="_blank">Pose.Net</a>, developed by Google’s TensorFlow, and <a href="https://ml5js.org/" target="_blank">ml5.js</a>, a JavaScript library for Machine Learning on the browser. Most of my learning was following <a href="https://www.youtube.com/playlist?list=PLRqwX-V7Uu6YPSwT06y_AEYTqIwbeam3y" target="_blank">The Coding Train’s</a> YouTube playlist on Pose Estimation.
 
+yogAI is an AI-powered realtime yoga pose recognition and guidance system designed to help users practice yoga more effectively through intelligent posture analysis and interactive feedback. This project combines Computer Vision, Machine Learning, and modern Web Development technologies to create an accessible browser-based yoga training experience.  
 
+This project was developed as an exploration of realtime pose estimation, AI-assisted fitness applications, and frontend web technologies. Through the development of yogAI, I gained hands-on experience in Machine Learning integration, realtime landmark tracking, pose analysis, responsive UI development, and browser-based AI processing.  
+
+yogAI uses <a href="https://developers.google.com/mediapipe" target="_blank">MediaPipe BlazePose</a> for realtime human pose detection and body landmark tracking, along with JavaScript-based posture analysis for yoga pose recognition and accuracy scoring. The application provides features such as skeleton visualization, realtime feedback, Learning Mode, Practice Mode, pose timers, and posture correction guidance to support users during yoga practice.  
+
+The frontend interface was built using <a href="https://tailwindcss.com/" target="_blank">Tailwind CSS</a>, HTML5, and JavaScript to provide a responsive and interactive user experience directly within the browser without requiring backend AI processing.  
+
+This project represents an important learning journey in Artificial Intelligence, Computer Vision, and Web Development, and it inspired me to further explore intelligent fitness and wellness applications powered by realtime AI technologies.
