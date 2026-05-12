@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>yogAI</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="imgs/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="imgs/favicon-16x16.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="src/tailwind-config-inline.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-178448067-1"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'UA-178448067-1');
+  </script>
+</head>
+<body class="min-h-full bg-yogai-bg text-white font-sans antialiased relative overflow-x-hidden">
+  <div class="relative z-10 mx-auto flex min-h-screen max-w-7xl flex-col px-4 pb-28 pt-8 sm:px-6 sm:pt-10 lg:px-10 lg:pb-32 lg:pt-12">
+    <!-- Equal two columns on large screens: 50% / 50% -->
+    <div class="isolate grid flex-1 grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-x-6 lg:gap-y-10 xl:gap-x-6 2xl:gap-x-8">
+      <!-- Left column: copy + actions -->
+      <div class="flex w-full max-w-xl flex-col justify-center gap-8 lg:max-w-none">
+        <header class="w-full">
+          <h1 class="text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl md:text-6xl lg:text-6xl xl:text-7xl">Welcome to YogAI</h1>
+          <p class="mt-4 text-xl font-medium tracking-tight text-white/95 sm:text-2xl md:text-3xl">your AI yoga companion</p>
+        </header>
+
+        <nav class="flex w-full max-w-sm flex-col gap-3 sm:max-w-md lg:max-w-none">
+          <a href="instructionsLearn.html" class="inline-flex w-full items-center justify-center rounded-xl border-2 border-transparent bg-white/15 px-6 py-3.5 text-center text-lg font-semibold text-white shadow-sm backdrop-blur-sm transition hover:border-white hover:bg-white/25 sm:py-4 sm:text-xl md:text-2xl">Learn</a>
+          <a href="instructionsPractice.html" class="inline-flex w-full items-center justify-center rounded-xl border-2 border-transparent bg-white/15 px-6 py-3.5 text-center text-lg font-semibold text-white shadow-sm backdrop-blur-sm transition hover:border-white hover:bg-white/25 sm:py-4 sm:text-xl md:text-2xl">Practice</a>
+          <a href="about.html" class="inline-flex w-full items-center justify-center rounded-xl border-2 border-transparent bg-white/15 px-6 py-3.5 text-center text-lg font-semibold text-white shadow-sm backdrop-blur-sm transition hover:border-white hover:bg-white/25 sm:py-4 sm:text-xl md:text-2xl">About yogAI</a>
+        </nav>
+
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-white/15 pt-6 text-base text-white/95 sm:text-lg">
+          <span id="userGreeting" class="font-medium"></span>
+          <a href="login.html" id="loginLink" class="rounded-lg underline decoration-white/60 underline-offset-4 transition hover:decoration-white">Sign in</a>
+          <a href="#" id="logoutLink" class="hidden rounded-lg underline decoration-white/60 underline-offset-4 transition hover:decoration-white">Sign out</a>
+        </div>
+      </div>
+
+      <!-- Right column: illustration (same grid weight as left = equal columns) -->
+      <div class="relative flex w-full min-h-[240px] items-center justify-center lg:min-h-[320px]">
+        <img src="imgs/sparkles.svg" alt="" class="pointer-events-none absolute right-0 top-4 z-10 w-20 opacity-95 sm:right-2 sm:top-8 sm:w-28 md:w-32 lg:right-4 lg:top-12" width="180" height="167" aria-hidden="true">
+        <img src="imgs/Yoga-home-svg.svg  " alt="Yoga illustration" class="relative z-[1] h-auto w-full max-w-[min(100%,420px)] object-contain drop-shadow-lg sm:max-w-md md:max-w-lg lg:max-w-full lg:max-w-xl xl:max-w-2xl">
+      </div>
+    </div>
+  </div>
+
+  <footer class="fixed bottom-0 left-0 right-0 z-20 bg-yogai-dark/80 py-2 text-center text-sm text-white/90 backdrop-blur-sm">&copy; Copyright & Stuff 2026 By Sohini Verma</footer>
+
+  <script src="src/auth_client.js"></script>
+  <script>
+    (function () {
+      fetch('/api/me', { credentials: 'include' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (u) {
+          var g = document.getElementById('userGreeting');
+          var login = document.getElementById('loginLink');
+          var out = document.getElementById('logoutLink');
+          if (u && u.username) {
+            g.textContent = 'Hi, ' + u.username + '.';
+            login.classList.add('hidden');
+            out.classList.remove('hidden');
+          }
+          out.addEventListener('click', function (e) {
+            e.preventDefault();
+            YogaiAuth.logout().then(function () { location.reload(); });
+          });
+        })
+        .catch(function () {});
+    })();
+  </script>
+</body>
+</html>

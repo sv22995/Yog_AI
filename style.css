@@ -1,0 +1,8 @@
+/* Minimal app styles — layout and typography use Tailwind utilities in HTML. */
+
+#sketch-holder canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  vertical-align: top;
+}

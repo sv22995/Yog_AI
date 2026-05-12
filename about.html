@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="imgs/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="imgs/favicon-16x16.png">
+  <title>About yogAI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="src/tailwind-config-inline.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-178448067-1"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'UA-178448067-1');
+  </script>
+</head>
+<body class="min-h-screen bg-yogai-bg font-sans text-white antialiased relative overflow-x-hidden pb-24">
+  <img src="imgs/blob3.svg" alt="" class="pointer-events-none absolute -left-40 -top-72 w-[min(600px,120vw)] max-w-none opacity-90 select-none" width="600" height="600">
+
+  <main class="relative z-10 mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:max-w-5xl lg:px-8 lg:py-12">
+    <h1 class="text-5xl font-bold tracking-tight sm:text-6xl md:text-7xl">About yogAI</h1>
+
+    <div class="mt-8 flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
+      <div class="rounded-2xl border border-white/15 bg-[rgba(87,73,174,0.37)] p-6 text-base leading-relaxed text-white/95 shadow-lg backdrop-blur-sm sm:p-8 sm:text-lg md:text-xl">
+        <p>Hey there! Welcome to yogAI, developed in 2026 by Sohini Verma.</p>
+        <p class="mt-4">I created yogAI inspired by various Machine Learning models for visual recognition I experimented. This is my first Machine Learning model and my first attempt at Web Development. I have loved (almost) every second of this project and I have learnt more than I could have imagined.</p>
+        <p class="mt-4">YogAI uses <a href="https://developers.google.com/mediapipe/solutions/vision/pose_landmarker" target="_blank" rel="noopener noreferrer" class="font-medium text-white underline decoration-white/60 underline-offset-2 hover:decoration-white">MediaPipe Pose Landmarker</a> (browser, via TensorFlow Lite) and <a href="https://ml5js.org/" target="_blank" rel="noopener noreferrer" class="font-medium text-white underline decoration-white/60 underline-offset-2 hover:decoration-white">ml5.js</a> for the pose classifier in the browser. Most of my learning was following <a href="https://www.youtube.com/playlist?list=PLRqwX-V7Uu6YPSwT06y_AEYTqIwbeam3y" target="_blank" rel="noopener noreferrer" class="font-medium text-white underline decoration-white/60 underline-offset-2 hover:decoration-white">The Coding Train’s</a> YouTube playlist on Pose Estimation.</p>
+      </div>
+      <div class="flex shrink-0 flex-col items-center gap-3 sm:items-end">
+        <a href="https://github.com/sv22995/Yog_AI" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center gap-2 rounded-xl border border-white/15 bg-white/10 p-4 transition hover:border-white/40 hover:bg-white/15">
+          <img src="imgs/logo.svg" alt="GitHub" class="h-11 w-11 sm:h-12 sm:w-12" width="45" height="45">
+          <span class="inline-flex items-center justify-center rounded-lg bg-yogai-dark/80 px-4 py-2 text-lg font-semibold text-white sm:text-xl">GitHub</span>
+        </a>
+      </div>
+    </div>
+
+    <a href="index.html" class="mt-10 inline-flex items-center justify-center rounded-xl border-2 border-transparent bg-white/15 px-6 py-3 text-lg font-semibold text-white backdrop-blur-sm transition hover:border-white hover:bg-white/25 sm:text-2xl md:text-3xl">Back</a>
+  </main>
+
+  <footer class="fixed bottom-0 left-0 right-0 z-20 bg-yogai-dark/80 py-2 text-center text-sm text-white/90 backdrop-blur-sm">&copy; Copyright & Stuff 2026 By Sohini Verma</footer>
+</body>
+</html>

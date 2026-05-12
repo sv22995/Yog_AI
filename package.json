@@ -1,0 +1,13 @@
+{
+  "name": "yogai",
+  "private": true,
+  "version": "1.0.0",
+  "description": "YogAI static app + user data server",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "express-session": "^1.18.0"
+  }
+}

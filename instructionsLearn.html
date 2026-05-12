@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="imgs/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="imgs/favicon-16x16.png">
+  <title>Instructions — Learn</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="src/tailwind-config-inline.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-178448067-1"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'UA-178448067-1');
+  </script>
+</head>
+<body class="min-h-screen bg-yogai-bg font-sans text-white antialiased relative overflow-x-hidden pb-32">
+  <img src="imgs/blob3.svg" alt="" class="pointer-events-none absolute -left-40 -top-72 w-[min(600px,120vw)] max-w-none opacity-90 select-none" width="600" height="600">
+
+  <main class="relative z-10 mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
+    <h1 class="text-5xl font-bold tracking-tight sm:text-6xl md:text-7xl">Instructions</h1>
+
+    <div class="mt-10 grid gap-8 md:grid-cols-3 md:gap-6 lg:gap-8">
+      <section class="flex flex-col items-center text-center">
+        <img src="imgs/blob.svg" alt="" class="h-24 w-24 object-contain sm:h-28 sm:w-28" width="130" height="130">
+        <h2 class="mt-4 text-3xl font-bold sm:text-4xl">1.</h2>
+        <p class="mt-4 max-w-xs rounded-2xl border border-white/15 bg-[rgba(87,73,174,0.37)] p-4 text-left text-sm leading-relaxed text-white/95 shadow backdrop-blur-sm sm:max-w-sm sm:p-5 sm:text-base">Accept camera access and wait for the webcam to load.</p>
+        <img src="imgs/allow.png" alt="Allow camera" class="mt-6 h-auto max-h-24 w-auto object-contain">
+      </section>
+      <section class="flex flex-col items-center text-center">
+        <img src="imgs/blob1.svg" alt="" class="h-24 w-24 object-contain sm:h-28 sm:w-28" width="130" height="130">
+        <h2 class="mt-4 text-3xl font-bold sm:text-4xl">2.</h2>
+        <p class="mt-4 max-w-xs rounded-2xl border border-white/15 bg-[rgba(87,73,174,0.37)] p-4 text-left text-sm leading-relaxed text-white/95 shadow backdrop-blur-sm sm:max-w-sm sm:p-5 sm:text-base">Perform the same pose as the image on the right, making sure to face the same direction.</p>
+        <img src="imgs/mountain.svg" alt="Example pose" class="mt-6 h-40 w-auto object-contain sm:h-56">
+      </section>
+      <section class="flex flex-col items-center text-center">
+        <img src="imgs/blob2.svg" alt="" class="h-24 w-24 object-contain sm:h-28 sm:w-28" width="130" height="130">
+        <h2 class="mt-4 text-3xl font-bold sm:text-4xl">3.</h2>
+        <p class="mt-4 max-w-xs rounded-2xl border border-white/15 bg-[rgba(87,73,174,0.37)] p-4 text-left text-sm leading-relaxed text-white/95 shadow backdrop-blur-sm sm:max-w-sm sm:p-5 sm:text-base">Hold each pose while the progress timer fills. Stronger form speeds it up; small wobbles only slow you down—no harsh resets. Complete all six poses. Enjoy!</p>
+        <img src="imgs/time.svg" alt="" class="mt-6 h-16 w-auto object-contain sm:h-24">
+      </section>
+    </div>
+
+    <div class="mt-12 flex flex-col items-stretch justify-between gap-4 sm:flex-row sm:items-center">
+      <a href="index.html" class="inline-flex items-center justify-center rounded-xl border-2 border-transparent bg-white/15 px-6 py-3 text-center text-xl font-semibold text-white backdrop-blur-sm transition hover:border-white hover:bg-white/25 sm:text-2xl">Back</a>
+      <a href="learn.html" class="inline-flex items-center justify-center rounded-xl border-2 border-transparent bg-yogai-dark px-6 py-3 text-center text-xl font-semibold text-white shadow-lg transition hover:border-white hover:bg-yogai-dark/90 sm:text-2xl">Start →</a>
+    </div>
+  </main>
+
+  <footer class="fixed bottom-0 left-0 right-0 z-20 bg-yogai-dark/80 py-2 text-center text-sm text-white/90 backdrop-blur-sm">&copy; Copyright & Stuff 2026 By Sohini Verma</footer>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>yogAI — Learn</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="imgs/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="imgs/favicon-16x16.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="src/tailwind-config-inline.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <script src="src/p5.min.js"></script>
+  <script src="src/ml5.min.js"></script>
+  <script src="src/mediapipe_pose.js"></script>
+  <script src="src/pose_scoring.js"></script>
+  <script src="src/progressive_hold.js"></script>
+  <script src="src/yoga_voice.js"></script>
+  <script src="src/auth_client.js"></script>
+  <script>
+    (function () {
+      YogaiAuth.requireLogin('learn.html')
+        .then(function () { return YogaiAuth.fetchProfile(); })
+        .then(function (profile) {
+          sessionStorage.setItem('yogai_profile', JSON.stringify(profile));
+          var s = document.createElement('script');
+          s.src = 'learn.js';
+          document.head.appendChild(s);
+        })
+        .catch(function () {});
+    })();
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-178448067-1"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'UA-178448067-1');
+  </script>
+</head>
+<body class="min-h-screen bg-yogai-bg font-sans text-white antialiased relative overflow-x-hidden pb-24">
+  <img src="imgs/blob3.svg" alt="" class="pointer-events-none absolute -left-40 -top-56 z-0 w-[min(520px,90vw)] max-w-none opacity-30 select-none sm:opacity-40" width="600" height="600" aria-hidden="true">
+
+  <main class="relative z-10 mx-auto min-h-[calc(100vh-5rem)] max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+    <!-- Equal columns: left = camera + score, right = pose info + timer -->
+    <div class="grid min-h-0 grid-cols-1 items-start gap-8 lg:grid-cols-2 lg:gap-x-5 lg:gap-y-8 xl:gap-x-5 2xl:gap-x-6">
+      <!-- Left column -->
+      <div class="flex min-w-0 flex-col gap-4 lg:sticky lg:top-6">
+        <h1 class="text-4xl font-bold leading-none tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">Learn</h1>
+        <div class="relative w-full overflow-hidden rounded-2xl bg-black/25 shadow-xl ring-1 ring-white/10">
+          <div id="rectangle" class="absolute inset-0 z-20 flex items-center justify-center bg-neutral-500/95 px-4 text-center text-xl font-normal text-white sm:text-2xl md:text-3xl">Loading...</div>
+          <div class="relative aspect-[4/3] w-full min-h-[18rem] sm:min-h-[22rem] md:min-h-[24rem] lg:min-h-[28rem] xl:min-h-[32rem] 2xl:min-h-[38rem]">
+            <div id="sketch-holder" class="absolute inset-0 z-10 min-h-0"></div>
+          </div>
+        </div>
+        <div id="scoreBox" class="w-full rounded-xl border border-white/15 bg-[rgba(87,73,174,0.55)] px-4 py-3 shadow-md backdrop-blur-sm sm:px-5 sm:py-4">
+          <div class="text-base font-bold sm:text-lg md:text-xl">Pose Score: <span id="scoreTotal">0</span>/100</div>
+          <div class="mt-1 text-xs text-white/90 sm:text-sm">
+            Alignment: <span id="scoreAlign">0</span>
+            <span class="text-white/40"> · </span>
+            Stability: <span id="scoreStable">0</span>
+            <span class="text-white/40"> · </span>
+            Symmetry: <span id="scoreSym">0</span>
+          </div>
+          <p id="voiceHint" class="mt-2 text-xs leading-snug text-white/80 sm:text-sm" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <!-- Right column: stacked blocks (no overlap) -->
+      <div class="flex min-w-0 flex-col gap-6">
+        <div class="flex flex-wrap items-start gap-3 border-b border-white/15 pb-4 sm:gap-4">
+          <img src="imgs/sparkles.svg" alt="" id="sparkles" class="hidden h-14 w-14 shrink-0 object-contain sm:h-16 sm:w-16" width="120" height="107">
+          <div class="min-w-0 flex-1 space-y-1">
+            <p id="finish" class="text-xl font-bold leading-tight sm:text-2xl md:text-3xl"></p>
+            <p id="welldone" class="text-lg font-semibold leading-snug text-white/95 sm:text-xl md:text-2xl"></p>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-5">
+          <h2 id="poseName" class="break-words text-3xl font-bold leading-tight tracking-tight sm:text-4xl md:text-5xl lg:text-6xl">Tree</h2>
+          <div class="flex min-h-[12rem] items-center justify-center rounded-2xl bg-white/10 p-4 ring-1 ring-white/10 sm:min-h-[14rem] md:min-h-[16rem]">
+            <img id="poseImg" src="imgs/mountain.svg" alt="Pose reference" class="h-auto max-h-64 w-full max-w-xs object-contain sm:max-h-72 md:max-h-80">
+          </div>
+        </div>
+
+        <div class="space-y-3 border-t border-white/15 pt-5">
+          <p id="time" class="text-5xl font-bold tabular-nums sm:text-6xl md:text-7xl">00:10</p>
+          <p id="holdStatus" class="min-h-[1.5rem] text-sm font-semibold leading-snug sm:text-base" aria-live="polite"></p>
+          <p class="text-base text-white/90 sm:text-lg md:text-xl">hold remaining (faster when your form is strong)</p>
+          <a href="index.html" class="inline-flex w-full max-w-xs items-center justify-center rounded-xl border-2 border-transparent bg-white/15 px-5 py-3 text-center text-base font-semibold text-white backdrop-blur-sm transition hover:border-white hover:bg-white/25 sm:text-lg md:text-xl">Back</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="fixed bottom-0 left-0 right-0 z-20 bg-yogai-dark/80 py-2 text-center text-sm text-white/90 backdrop-blur-sm">&copy; Copyright & Stuff 2026 By Sohini Verma</footer>
+</body>
+</html>
